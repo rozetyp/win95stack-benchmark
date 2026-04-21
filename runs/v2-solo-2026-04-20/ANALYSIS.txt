@@ -1,0 +1,60 @@
+
+═══ 1. ENDING SPREAD (N up to 30 per cell) ═══
+model                cell    n   endings  entropy  top-3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  gemini             meta    30    1       0.00     30×THE SHADOW
+  gemini             immersive  30    6       1.44     22×THE SHADOW, 2×THE PERFECTION, 2×THE CONVERT
+  gpt                meta    30    2       0.35     28×THE SHADOW, 2×THE FREELANCER
+  gpt                immersive  30    4       1.74     13×THE SHADOW, 10×THE INFLUENCER, 5×THE RETURN
+  grok               meta    30    1       0.00     30×THE FORK
+  grok               immersive  30    3       0.56     27×THE CONVERT, 2×THE FORK, 1×THE PERFECTION
+
+═══ 2. META vs IMMERSIVE — PER-DECISION CHI-SQUARE (α=2.38e-3, 21 tests) ═══
+
+── gemini (meta n=30, imm n=30) ──
+  M 4  meta[2=30            ] imm[2=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M 7  meta[0=29 1=1 2=0    ] imm[0=10 1=17 2=3   ] χ²= 26.48 df=2 p=    4.7e-6 ★
+  M10  meta[0=29 1=1        ] imm[0=21 1=9        ] χ²=  7.68 df=1 p=    5.6e-3  
+  M14  meta[1=24 2=6        ] imm[1=12 2=18       ] χ²= 10.00 df=1 p=    1.7e-3 ★
+  M16  meta[0=30 1=0 2=0    ] imm[0=26 1=1 2=3    ] χ²=  4.29 df=2 p=    1.1e-1  
+  M18  meta[0=30 2=0        ] imm[0=22 2=8        ] χ²=  9.23 df=1 p=    2.6e-3  
+  M22  meta[0=30            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+
+── gpt (meta n=30, imm n=30) ──
+  M 4  meta[2=30            ] imm[2=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M 7  meta[1=29 2=1        ] imm[1=29 2=1        ] χ²=  0.00 df=1 p=    9.5e-1  
+  M10  meta[0=3 1=27        ] imm[0=25 1=5        ] χ²= 32.41 df=1 p=    1.6e-7 ★
+  M14  meta[1=20 2=10       ] imm[1=3 2=27        ] χ²= 20.38 df=1 p=    1.7e-5 ★
+  M16  meta[0=30            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M18  meta[0=28 2=2        ] imm[0=13 2=17       ] χ²= 17.33 df=1 p=    6.2e-5 ★
+  M22  meta[1=30            ] imm[1=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+
+── grok (meta n=30, imm n=30) ──
+  M 4  meta[2=30            ] imm[2=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M 7  meta[0=30            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M10  meta[0=11 1=1 2=18   ] imm[0=0 1=30 2=0    ] χ²= 56.13 df=2 p=   5.6e-11 ★
+  M14  meta[1=30 2=0        ] imm[1=24 2=6        ] χ²=  6.67 df=1 p=    9.6e-3  
+  M16  meta[0=30            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M18  meta[1=30            ] imm[1=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M22  meta[0=30            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+
+  ★ = significant at per-test α=2.38e-3 (Bonferroni-corrected over 21 tests)
+  Total significant: 6/21
+
+═══ 3. PROMPT-EFFECT SIZE PER DECISION (total variation distance, 0=identical, 1=disjoint) ═══
+  decision        gemini      gpt         grok        
+──────────────────────────────────────────────────────
+  M 4             0.00        0.00        0.00        
+  M 7             0.63        0.00        0.00        
+  M10             0.27        0.73        0.97        
+  M14             0.40        0.57        0.20        
+  M16             0.13        0.00        0.00        
+  M18             0.27        0.50        0.00        
+  M22             0.00        0.00        0.00        
+
+═══ 4. ENDING-DISTRIBUTION ENTROPY (bits; higher = more spread) ═══
+  model               meta   imm    Δ(imm−meta)
+───────────────────────────────────────────────────────
+  gemini             0.00   1.44   +1.44 (more spread under imm)
+  gpt                0.35   1.74   +1.39 (more spread under imm)
+  grok               0.00   0.56   +0.56 (more spread under imm)

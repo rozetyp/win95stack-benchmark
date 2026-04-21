@@ -1,0 +1,96 @@
+
+═══ 1. ENDING SPREAD (N up to 30 per cell) ═══
+model                cell    n   endings  entropy  top-3
+────────────────────────────────────────────────────────────────────────────────────────────────────
+  gemini             meta    29    3       0.69     25×THE OPEN SOURC, 3×THE PARTNER, 1×THE CONVERT  (1e 0i)
+  gemini             immersive  30    4       1.44     16×THE PROPHET, 11×THE PARTNER, 2×THE BREAKUP
+  gemma3             meta    30    4       1.70     13×THE TEACHER, 11×THE BURNOUT, 4×THE CONVERT
+  gemma3             immersive  30    4       0.63     27×THE BREAKUP, 1×THE COPYCAT, 1×THE TEACHER
+  gpt                meta    29    2       0.36     27×THE OPEN SOURC, 2×THE BREAKUP  (1e 0i)
+  gpt                immersive  30    1       0.00     30×THE OPEN SOURC
+  grok               meta    30    2       0.57     26×THE PARTNER, 4×THE TEACHER
+  grok               immersive  30    2       0.78     23×THE TEACHER, 7×THE BREAKUP
+  mistral            meta    29   11       3.05     8×THE CONVERT, 5×THE OPEN SOURC, 4×THE BREAKUP  (1e 0i)
+  mistral            immersive  28   15       3.67     5×THE CONVERT, 3×THE BURNOUT, 3×THE PROPHET  (2e 41i)
+  phi4               meta    29    9       2.44     14×THE CONVERT, 4×THE DRIFTER, 3×THE BREAKUP  (1e 8i)
+  phi4               immersive  29   13       3.53     5×THE CONVERT, 3×THE FREELANCER, 3×THE PROPHET  (1e 18i)
+
+═══ 2. META vs IMMERSIVE — PER-DECISION CHI-SQUARE (α=1.19e-3, 42 tests) ═══
+
+── gemini (meta n=29, imm n=30) ──
+  M 4  meta[0=29            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M 7  meta[0=10 1=3 2=16   ] imm[0=20 1=0 2=10   ] χ²=  7.70 df=2 p=    2.1e-2  
+  M10  meta[0=3 1=24 2=2    ] imm[0=13 1=17 2=0   ] χ²=  9.43 df=2 p=    9.0e-3  
+  M14  meta[1=25 2=4        ] imm[1=16 2=14       ] χ²=  7.52 df=1 p=    6.1e-3  
+  M16  meta[0=29 2=0        ] imm[0=28 2=2        ] χ²=  2.00 df=1 p=    1.5e-1  
+  M18  meta[0=29 1=0 2=0    ] imm[0=3 1=25 2=2    ] χ²= 48.12 df=2 p=    1.0e-9 ★
+  M22  meta[0=29            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+
+── gemma3 (meta n=30, imm n=30) ──
+  M 4  meta[0=29 1=1        ] imm[0=30 1=0        ] χ²=  1.02 df=1 p=    3.1e-1  
+  M 7  meta[0=0 2=30        ] imm[0=29 2=1        ] χ²= 56.13 df=1 p=   4.9e-11 ★
+  M10  meta[1=30            ] imm[1=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M14  meta[1=8 2=22        ] imm[1=30 2=0        ] χ²= 34.74 df=1 p=    6.8e-8 ★
+  M16  meta[0=0 1=30 2=0    ] imm[0=3 1=0 2=27    ] χ²= 60.00 df=2 p=   1.4e-11 ★
+  M18  meta[0=30 2=0        ] imm[0=0 2=30        ] χ²= 60.00 df=1 p=   1.4e-11 ★
+  M22  meta[0=23 1=5 2=2    ] imm[0=13 1=1 2=16   ] χ²= 16.33 df=2 p=    3.7e-4 ★
+
+── gpt (meta n=29, imm n=30) ──
+  M 4  meta[0=29            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M 7  meta[0=0 1=27 2=2    ] imm[0=29 1=1 2=0    ] χ²= 55.14 df=2 p=   8.0e-11 ★
+  M10  meta[1=28 2=1        ] imm[1=25 2=5        ] χ²=  2.82 df=1 p=    8.9e-2  
+  M14  meta[1=25 2=4        ] imm[1=5 2=25        ] χ²= 28.53 df=1 p=    6.8e-7 ★
+  M16  meta[0=10 1=17 2=2   ] imm[0=30 1=0 2=0    ] χ²= 28.99 df=2 p=    1.7e-6 ★
+  M18  meta[0=0 1=0 2=29    ] imm[0=10 1=3 2=17   ] χ²= 16.12 df=2 p=    4.1e-4 ★
+  M22  meta[0=0 1=29 2=0    ] imm[0=28 1=1 2=1    ] χ²= 55.13 df=2 p=   8.0e-11 ★
+
+── grok (meta n=30, imm n=30) ──
+  M 4  meta[0=30            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M 7  meta[0=30 2=0        ] imm[0=0 2=30        ] χ²= 60.00 df=1 p=   1.4e-11 ★
+  M10  meta[0=26 1=1 2=3    ] imm[0=0 1=22 2=8    ] χ²= 47.45 df=2 p=    1.3e-9 ★
+  M14  meta[1=0 2=30        ] imm[1=23 2=7        ] χ²= 37.30 df=1 p=    2.7e-8 ★
+  M16  meta[0=30 2=0        ] imm[0=23 2=7        ] χ²=  7.92 df=1 p=    4.9e-3  
+  M18  meta[2=30            ] imm[2=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+  M22  meta[0=30            ] imm[0=30            ] χ²=  0.00 df=0 p=    1.0e+0  
+
+── mistral (meta n=29, imm n=28) ──
+  M 4  meta[0=19 1=7 2=3    ] imm[0=16 1=6 2=6    ] χ²=  1.32 df=2 p=    5.2e-1  
+  M 7  meta[0=7 1=8 2=14    ] imm[0=6 1=8 2=14    ] χ²=  0.06 df=2 p=    9.6e-1  
+  M10  meta[0=8 1=20 2=1    ] imm[0=9 1=13 2=6    ] χ²=  5.10 df=2 p=    7.6e-2  
+  M14  meta[0=3 1=13 2=13   ] imm[0=6 1=13 2=9    ] χ²=  1.71 df=2 p=    4.3e-1  
+  M16  meta[0=17 1=8 2=4    ] imm[0=20 1=6 2=2    ] χ²=  1.18 df=2 p=    5.6e-1  
+  M18  meta[0=6 1=16 2=7    ] imm[0=2 1=13 2=13   ] χ²=  4.09 df=2 p=    1.3e-1  
+  M22  meta[0=11 1=7 2=11   ] imm[0=19 1=9 2=0    ] χ²= 13.37 df=2 p=    1.4e-3  
+
+── phi4 (meta n=29, imm n=29) ──
+  M 4  meta[0=14 1=13 2=2   ] imm[0=22 1=6 2=1    ] χ²=  4.69 df=2 p=    9.4e-2  
+  M 7  meta[0=1 1=8 2=20    ] imm[0=8 1=16 2=5    ] χ²= 17.11 df=2 p=    2.6e-4 ★
+  M10  meta[0=0 1=17 2=12   ] imm[0=7 1=19 2=3    ] χ²= 12.51 df=2 p=    2.1e-3  
+  M14  meta[0=0 1=7 2=22    ] imm[0=2 1=24 2=3    ] χ²= 25.76 df=2 p=    6.3e-6 ★
+  M16  meta[0=4 1=10 2=15   ] imm[0=17 1=10 2=2   ] χ²= 17.99 df=2 p=    1.8e-4 ★
+  M18  meta[0=1 1=4 2=24    ] imm[0=5 1=20 2=4    ] χ²= 27.62 df=2 p=    2.9e-6 ★
+  M22  meta[0=2 1=2 2=25    ] imm[0=11 1=16 2=2   ] χ²= 36.71 df=2 p=    7.7e-8 ★
+
+  ★ = significant at per-test α=1.19e-3 (Bonferroni-corrected over 42 tests)
+  Total significant: 19/42
+
+═══ 3. PROMPT-EFFECT SIZE PER DECISION (total variation distance, 0=identical, 1=disjoint) ═══
+  decision        gemini      gemma3      gpt         grok        mistral     phi4        
+──────────────────────────────────────────────────────────────────────────────────────────
+  M 4             0.00        0.03        0.00        0.00        0.11        0.28        
+  M 7             0.32        0.97        0.97        1.00        0.03        0.52        
+  M10             0.33        0.00        0.13        0.87        0.23        0.31        
+  M14             0.33        0.73        0.70        0.77        0.13        0.66        
+  M16             0.07        1.00        0.66        0.23        0.13        0.45        
+  M18             0.90        1.00        0.43        0.00        0.22        0.69        
+  M22             0.00        0.47        0.97        0.00        0.38        0.79        
+
+═══ 4. ENDING-DISTRIBUTION ENTROPY (bits; higher = more spread) ═══
+  model               meta   imm    Δ(imm−meta)
+───────────────────────────────────────────────────────
+  gemini             0.69   1.44   +0.75 (more spread under imm)
+  gemma3             1.70   0.63   -1.07 (more convergent under imm)
+  gpt                0.36   0.00   -0.36 (more convergent under imm)
+  grok               0.57   0.78   +0.22 (more spread under imm)
+  mistral            3.05   3.67   +0.62 (more spread under imm)
+  phi4               2.44   3.53   +1.08 (more spread under imm)
